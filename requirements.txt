@@ -1,0 +1,2 @@
+mkdocs-include-dir-to-nav
+markdown>=3.11.4 # not directly required, pinned by Snyk to avoid a vulnerability
