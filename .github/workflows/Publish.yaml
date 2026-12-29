@@ -4,6 +4,8 @@ on:
     branches:
       - main
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     uses: HeyItsGilbert/.github/.github/workflows/PublishModule.yml@main
