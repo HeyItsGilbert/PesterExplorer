@@ -7,4 +7,5 @@ on:
 jobs:
   build:
     uses: HeyItsGilbert/.github/.github/workflows/PublishModule.yml@main
-    secrets: inherit
+    secrets:
+      PS_GALLERY_KEY: ${{ secrets.PS_GALLERY_KEY }}
