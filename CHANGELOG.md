@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [0.4.0] - 2026-12-29
+
+### Added
+
+- List pane now scrolls to keep the selected item visible when the list is
+  longer than the screen, with "..."/"...more" indicators for hidden items
+  above/below. (#11)
+
+### Fixed
+
+- `PageUp`/`PageDown` now jump by the visible list height instead of a
+  hardcoded 10 items.
+- Fixed a pre-existing bug where `PageUp` always jumped to the last item
+  instead of moving up.
+
+### Security
+
+- Bump `markdown` (docs dependency) from 3.4.4 to 3.11.4.
+
 ## [0.3.3] 2025-06-03
 
 ### Fixed
