@@ -57,10 +57,12 @@ function Get-ScrollPosition {
         return 0
     }
 
-    # Reserve a row each for the "more above"/"more below" indicators whenever
-    # the list can scroll at all, so the viewport's item capacity stays constant
-    # instead of flickering by one row as indicators appear/disappear.
-    $capacity = [Math]::Max($ListHeight - 2, 1)
+    # Reserve 2 rows for the "more above"/"more below" indicators (so the
+    # viewport's item capacity stays constant instead of flickering by one row
+    # as indicators appear/disappear) and 2 more for the selected item's own
+    # Padding 1, which renders as a blank row above and below it. Keep this in
+    # sync with Get-ListPanel's identical capacity formula.
+    $capacity = [Math]::Max($ListHeight - 4, 1)
     $maxScrollPosition = $ListCount - $capacity
 
     $newScrollPosition = if ($SelectedIndex -lt $ScrollPosition) {

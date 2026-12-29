@@ -25,9 +25,9 @@ Describe 'Get-ScrollPosition' {
         }
 
         It 'scrolls down just enough to bring a lower selection into view' {
-            # capacity 8; viewport [0..7], selecting index 9 must scroll to 2
+            # capacity 6; viewport [0..5], selecting index 9 must scroll to 4
             Get-ScrollPosition -SelectedIndex 9 -ScrollPosition 0 -ListCount 30 -ListHeight 10 |
-                Should -Be 2
+                Should -Be 4
         }
 
         It 'scrolls up just enough to bring a higher selection into view' {
@@ -41,9 +41,9 @@ Describe 'Get-ScrollPosition' {
         }
 
         It 'clamps to the maximum scroll position when the selection is the last item' {
-            # capacity 8; max scroll = 30 - 8 = 22
+            # capacity 6; max scroll = 30 - 6 = 24
             Get-ScrollPosition -SelectedIndex 29 -ScrollPosition 0 -ListCount 30 -ListHeight 10 |
-                Should -Be 22
+                Should -Be 24
         }
 
         It 'ignores an out-of-bounds previous ScrollPosition and scrolls to the selection instead' {

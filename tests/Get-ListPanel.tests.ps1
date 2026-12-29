@@ -69,7 +69,7 @@ Describe 'Get-ListPanel' {
 
         It 'shows only a leading "..." indicator at the bottom of the list' {
             InModuleScope $env:BHProjectName {
-                $panel = Get-ListPanel -List $script:longList -SelectedItem 'Test30' -ListScrollPosition 22 -ListHeight 10
+                $panel = Get-ListPanel -List $script:longList -SelectedItem 'Test30' -ListScrollPosition 24 -ListHeight 10
                 $lines = (global:Get-RenderedText -Panel $panel) -split "`n" | ForEach-Object { $_.Trim() }
                 $lines | Should -Contain '...'
                 ($lines -join "`n") | Should -BeLike '*Test30*'
@@ -82,6 +82,21 @@ Describe 'Get-ListPanel' {
             InModuleScope $env:BHProjectName {
                 { Get-ListPanel -List $script:longList -SelectedItem 'Test1' -ListScrollPosition 9999 -ListHeight 10 } |
                     Should -Not -Throw
+            }
+        }
+
+        It 'does not fail when the viewport capacity is reduced to a single item' {
+            InModuleScope $env:BHProjectName {
+                # ListHeight 5 -> capacity 1: the visible slice, and the formatted
+                # $results built from it, are then a single (non-array) item. At
+                # the top of the list only the "...more" indicator applies, so
+                # nothing upstream coerces $results to an array first - this is
+                # exactly the case that breaks appending via '+=' without an
+                # explicit @() coercion.
+                $panel = Get-ListPanel -List $script:longList -SelectedItem 'Test1' -ListScrollPosition 0 -ListHeight 5
+                $lines = (global:Get-RenderedText -Panel $panel) -split "`n" | ForEach-Object { $_.Trim() }
+                $lines | Should -Not -Contain '...'
+                $lines | Should -Contain '...more'
             }
         }
     }

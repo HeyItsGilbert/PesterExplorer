@@ -65,16 +65,22 @@ function Get-ListPanel {
         LeafColor      = [Spectre.Console.Color]::White
     }
     # Keep this viewport-capacity formula in sync with Get-ScrollPosition.
+    # Reserve 2 rows for the "..."/"...more" indicators and 2 more for the
+    # selected item's own Padding 1 (it renders with a blank row above and
+    # below), since the selected item is always somewhere in the viewport.
     $isScrollable = $ListHeight -gt 0 -and $List.Count -gt $ListHeight
     $visibleList = if ($isScrollable) {
-        $capacity = [Math]::Max($ListHeight - 2, 1)
+        $capacity = [Math]::Max($ListHeight - 4, 1)
         $startIndex = [Math]::Max(0, [Math]::Min($ListScrollPosition, $List.Count - $capacity))
         $endIndex = [Math]::Min($startIndex + $capacity - 1, $List.Count - 1)
         $List[$startIndex..$endIndex]
     } else {
         $List
     }
-    $results = $visibleList | ForEach-Object {
+    # Force an array: piping a single-item list through ForEach-Object returns
+    # a bare object, and += below would then try to invoke that object's own
+    # (nonexistent) addition operator instead of appending to a collection.
+    $results = @($visibleList | ForEach-Object {
         $name = $_
         if($name -eq '..') {
             # This is a parent item, so we show it as a folder
@@ -116,7 +122,7 @@ function Get-ListPanel {
                     Format-SpectrePadded -Padding 0
             }
         }
-    }
+    })
     if ($isScrollable) {
         if ($startIndex -gt 0) {
             $results = @("[grey]...[/]" | Write-SpectreHost -PassThru | Format-SpectrePadded -Padding 0) + $results
