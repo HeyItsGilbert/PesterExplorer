@@ -79,6 +79,7 @@ function Show-PesterResult {
         $object = $PesterResult
         $selectedPane = 'list'
         $scrollPosition = 0
+        $listScrollPosition = 0
         #endregion Initial State
 
         while ($true) {
@@ -86,7 +87,9 @@ function Show-PesterResult {
             $sizes = $layout | Get-SpectreLayoutSizes
             $previewHeight = $sizes["preview"].Height
             $previewWidth = $sizes["preview"].Width
+            $listHeight = $sizes["list"].Height
             Write-Debug "Preview size: $previewWidth x $previewHeight"
+            Write-Debug "List height: $listHeight"
 
             # Handle input
             $lastKeyPressed = Get-LastKeyPressed
@@ -101,12 +104,14 @@ function Show-PesterResult {
                         $scrollPosition = 0
                     } elseif ($lastKeyPressed.Key -eq "PageDown") {
                         $currentIndex = $list.IndexOf($selectedItem)
-                        $newIndex = [Math]::Min($currentIndex + 10, $list.Count - 1)
+                        $pageSize = if ($listHeight -gt 0) { $listHeight } else { 10 }
+                        $newIndex = [Math]::Min($currentIndex + $pageSize, $list.Count - 1)
                         $selectedItem = $list[$newIndex]
                         $scrollPosition = 0
                     } elseif ($lastKeyPressed.Key -eq "PageUp") {
                         $currentIndex = $list.IndexOf($selectedItem)
-                        $newIndex = [Math]::Max($currentIndex - 10, $list.Count - 1)
+                        $pageSize = if ($listHeight -gt 0) { $listHeight } else { 10 }
+                        $newIndex = [Math]::Max($currentIndex - $pageSize, 0)
                         $selectedItem = $list[$newIndex]
                         $scrollPosition = 0
                     } elseif ($lastKeyPressed.Key -eq "Home") {
@@ -169,12 +174,19 @@ function Show-PesterResult {
                 }
             }
 
+            # Keep the selected item visible within the list viewport. Recomputed
+            # once per tick (not per key) so the "keep item visible" math lives in
+            # exactly one place; see Get-ScrollPosition.
+            $listScrollPosition = Get-ScrollPosition -SelectedIndex $list.IndexOf($selectedItem) -ScrollPosition $listScrollPosition -ListCount $list.Count -ListHeight $listHeight
+
             # Generate new data
             $titlePanel = Get-TitlePanel -Item $object
             $getListPanelSplat = @{
                 List = $list
                 SelectedItem = $selectedItem
                 SelectedPane = $selectedPane
+                ListScrollPosition = $listScrollPosition
+                ListHeight = $listHeight
             }
             $listPanel = Get-ListPanel @getListPanelSplat
 

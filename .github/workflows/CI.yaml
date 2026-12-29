@@ -10,3 +10,8 @@ permissions:
 jobs:
   ci:
     uses: HeyItsGilbert/.github/.github/workflows/ModuleCI.yml@main
+    with:
+      # PesterExplorer declares PowerShellVersion = '7.0' (it depends on
+      # PwshSpectreConsole, which requires PS 7+), so it can never load
+      # under Windows PowerShell 5.1.
+      skipWindowsPowerShell: true

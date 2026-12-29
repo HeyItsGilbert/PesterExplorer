@@ -1,12 +1,12 @@
 @{
     PSDepend = @{
-        Version = '0.3.8'
+        Version = '0.6.0'
     }
     PSDependOptions = @{
         Target = 'CurrentUser'
     }
     'Pester' = @{
-        Version = '5.7.1'
+        Version = '6.3.0'
         Parameters = @{
             SkipPublisherCheck = $true
         }
@@ -18,7 +18,7 @@
         Version = '2.0.16'
     }
     'PowerShellBuild' = @{
-        Version = '0.6.1'
+        Version = '0.8.2'
     }
     'PSScriptAnalyzer' = @{
         Version = '1.24.0'
