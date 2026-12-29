@@ -7,4 +7,4 @@ properties {
 
 task Default -depends Test
 
-task Test -FromModule PowerShellBuild -minimumVersion '0.6.1'
+task Test -FromModule PowerShellBuild -minimumVersion '0.8.2'
