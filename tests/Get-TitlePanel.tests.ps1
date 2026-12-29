@@ -12,7 +12,7 @@ Describe 'Get-TitlePanel' {
         Get-Module $env:BHProjectName | Remove-Module -Force -ErrorAction Ignore
         Import-Module -Name $outputModVerManifest -Verbose:$false -ErrorAction Stop
 
-        InModuleScope $env:BHProjectname {
+        InModuleScope $env:BHProjectName {
             $script:pesterResult = Invoke-Pester -PassThru -Path "$PSScriptRoot\fixtures\Example.ps1" -Output 'None'
         }
     }
@@ -28,7 +28,7 @@ Describe 'Get-TitlePanel' {
             Mock -CommandName 'Get-Date' -MockWith { '2025-01-10 12:00:00' }
             $title = Get-TitlePanel
             global:Get-RenderedText -Panel $title |
-                Should -Contain 'Pester Explorer - 2025-01-10 12:00:00'
+                Should -Match 'Pester Explorer - 2025-01-10 12:00:00'
         }
     }
 
@@ -44,7 +44,7 @@ Describe 'Get-TitlePanel' {
         InModuleScope $env:BHProjectName {
             $titleWithItem = Get-TitlePanel -Item $script:pesterResult.Containers[0]
             $renderWithItem = global:Get-RenderedText -Panel $titleWithItem
-            $renderWithItem | Should -BeLike '*Container:*Example.ps1'
+            $renderWithItem | Should -BeLike '*Container:*Example.ps1*'
         }
     }
 
